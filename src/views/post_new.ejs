@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuevo Post</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="grey lighten-4">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-wrapper teal">
+      <a href="/" class="brand-logo center">Social Media</a>
+    </div>
+  </nav>
+
+  <!-- Formulario -->
+  <div class="container" style="margin-top:40px;">
+    <h4 class="center-align">Crear nuevo Post</h4>
+    <form action="/posts" method="post" class="row card-panel">
+
+      <input type="hidden" name="userId" value="<%= demoUserId %>">
+
+      <div class="input-field col s12">
+        <input id="title" name="title" type="text" required minlength="5" maxlength="30">
+        <label for="title">Título</label>
+      </div>
+
+      <div class="input-field col s12">
+        <textarea id="content" name="content" class="materialize-textarea" required minlength="10"></textarea>
+        <label for="content">Contenido</label>
+      </div>
+
+      <div class="input-field col s12">
+        <input id="imageUrl" name="imageUrl" type="url" placeholder="https://...">
+        <label for="imageUrl">URL de imagen (opcional)</label>
+      </div>
+
+      <div class="input-field col s12">
+        <input id="hashtags" name="hashtags" type="text" placeholder="Ej: nodejs,mongo,lab">
+        <label for="hashtags">Hashtags (separados por coma)</label>
+      </div>
+
+      <div class="col s12 center-align" style="margin-top:20px;">
+        <button class="btn waves-effect waves-light teal" type="submit">
+          <i class="material-icons left">save</i> Guardar
+        </button>
+        <a class="btn-flat" href="/posts">Cancelar</a>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    // Para que los labels floten bien cuando los campos tienen valor
+    document.addEventListener("DOMContentLoaded", function() {
+      M.updateTextFields();
